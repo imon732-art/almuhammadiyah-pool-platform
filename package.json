@@ -1,0 +1,44 @@
+{
+  "name": "pool-concept",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive 2D/3D/4D presentation and construction management platform - swimming pool & waterfall rehabilitation (concept)",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc -b",
+    "extract-boq": "python3 tools/extract_boq.py BOQ.xlsm src/data/boq.json",
+    "serve": "vite preview --port 4173 --open"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/cairo": "^5.1.0",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.1.0",
+    "@react-three/drei": "^9.117.0",
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.16.3",
+    "idb-keyval": "^6.2.1",
+    "jspdf": "^2.5.2",
+    "lucide-react": "^0.460.0",
+    "postprocessing": "^6.36.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.13.3",
+    "three": "^0.169.0",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  }
+}

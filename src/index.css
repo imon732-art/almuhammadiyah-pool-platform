@@ -1,0 +1,66 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/cairo/arabic-400.css';
+@import '@fontsource/cairo/arabic-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: Inter, Cairo, system-ui, sans-serif; background: #060d1c; color: #e2e8f0; }
+[dir='rtl'] body, [dir='rtl'] { font-family: Cairo, Inter, Tahoma, sans-serif; }
+.ar { font-family: Cairo, Tahoma, sans-serif; direction: rtl; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #22417a; border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
+input[type='range'] { accent-color: #c9a45a; }
+:root {
+  --navy-950: 6 13 28; --navy-900: 10 23 48; --navy-800: 16 34 74; --navy-700: 24 48 95; --navy-600: 34 65 122;
+  --gold-300: 236 217 168; --gold-400: 220 192 127; --gold-500: 201 164 90; --gold-600: 169 134 64;
+}
+.bg-palace {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(201, 164, 90, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(38, 181, 198, 0.10), transparent 60%),
+    rgb(var(--navy-950));
+}
+.flow-dash { stroke-dasharray: 8 8; animation: flow 1.2s linear infinite; }
+.flow-dash-rev { stroke-dasharray: 8 8; animation: flow 1.2s linear infinite reverse; }
+@keyframes flow { to { stroke-dashoffset: -32; } }
+.slide-enter { animation: slideIn .5s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body, #root { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; padding: 0 !important; color: #111 !important; box-shadow: none !important; }
+  .no-print { display: none !important; }
+  .print-break { break-before: page; }
+  table { break-inside: auto; } tr { break-inside: avoid; }
+}
+.recharts-wrapper, .recharts-legend-wrapper { direction: ltr; }
+input[type='number']::-webkit-inner-spin-button, input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
+
+/* ---------- royal showcase ---------- */
+@keyframes royalFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.royal-fade { animation: royalFade .7s ease both; }
+.royal-range { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; }
+.royal-range::-webkit-slider-runnable-track { height: 4px; border-radius: 9px; background: linear-gradient(90deg, #d6a84e, rgba(255,255,255,.18)); }
+.royal-range::-moz-range-track { height: 4px; border-radius: 9px; background: rgba(255,255,255,.18); }
+.royal-range::-moz-range-progress { height: 4px; border-radius: 9px; background: #d6a84e; }
+.royal-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: #f3e6c4; border: 3px solid #d6a84e; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.royal-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #f3e6c4; border: 3px solid #d6a84e; }
+.royal-range:focus-visible { outline: 2px solid #d6a84e; outline-offset: 4px; border-radius: 9px; }
+@media (prefers-reduced-motion: reduce) { .royal-fade { animation: none; } }
+
+/* slow "Ken Burns" drift for the final render in the royal showcase */
+@keyframes royal-kenburns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.07) translate3d(-1%, -1.2%, 0); } }
+.royal-kenburns { animation: royal-kenburns 26s ease-in-out infinite alternate; transform-origin: 50% 45%; }
+@media (prefers-reduced-motion: reduce) { .royal-kenburns { animation: none; } }
